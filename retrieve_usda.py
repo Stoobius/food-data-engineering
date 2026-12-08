@@ -6,6 +6,6 @@ raw_data = response.read()
 parsed_data = json.loads(raw_data)
 usda_products_list = parsed_data["foods"]
 
-print(type(usda_products_list))
-print(len(usda_products_list))
-print(type(usda_products_list[0]))
+first_product_dict = usda_products_list[0]
+print(first_product_dict.keys())
+print(first_product_dict["gtinUpc"])
