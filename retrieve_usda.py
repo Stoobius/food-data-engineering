@@ -6,6 +6,14 @@ raw_data = response.read()
 parsed_data = json.loads(raw_data)
 usda_products_list = parsed_data["foods"]
 
-first_product_dict = usda_products_list[0]
-print(first_product_dict.keys())
-print(first_product_dict["gtinUpc"])
+for current_product_dict in usda_products_list:
+    print(current_product_dict["fdcId"])
+    print(current_product_dict["description"])
+    print(current_product_dict["brandOwner"])
+    print(current_product_dict["gtinUpc"])
+    print(current_product_dict["publishedDate"])
+    print(current_product_dict["servingSize"])
+    print(current_product_dict["servingSizeUnit"])
+    print(type(current_product_dict["servingSize"]))
+    print(len(current_product_dict["foodNutrients"]))
+
