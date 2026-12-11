@@ -16,4 +16,12 @@ for current_product_dict in usda_products_list:
     print(current_product_dict["servingSizeUnit"])
     print(type(current_product_dict["servingSize"]))
     print(len(current_product_dict["foodNutrients"]))
+    for current_nutrient_dict in current_product_dict["foodNutrients"]:
+        print(current_nutrient_dict["nutrientName"])
 
+print(parsed_data.keys())
+     
+
+    
+    
+    
