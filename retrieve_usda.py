@@ -7,21 +7,16 @@ parsed_data = json.loads(raw_data)
 usda_products_list = parsed_data["foods"]
 
 for current_product_dict in usda_products_list:
-    print(current_product_dict["fdcId"])
-    print(current_product_dict["description"])
-    print(current_product_dict["brandOwner"])
-    print(current_product_dict["gtinUpc"])
-    print(current_product_dict["publishedDate"])
-    print(current_product_dict["servingSize"])
-    print(current_product_dict["servingSizeUnit"])
+    print("FDC ID:", current_product_dict["fdcId"])
+    print("Product:", current_product_dict["description"])
+    print("Brand owner:", current_product_dict["brandOwner"])
+    print("Barcode:", current_product_dict["gtinUpc"])
+    print("publication date:", current_product_dict["publishedDate"])
+    print("Serving size:", current_product_dict["servingSize"])
+    print("Serving unit:", current_product_dict["servingSizeUnit"])
     print(type(current_product_dict["servingSize"]))
-    print(len(current_product_dict["foodNutrients"]))
+    print("Nutrient count:", len(current_product_dict["foodNutrients"]))
     for current_nutrient_dict in current_product_dict["foodNutrients"]:
-        print(current_nutrient_dict["nutrientName"])
-
-print(parsed_data.keys())
-     
-
-    
-    
-    
+        print(current_nutrient_dict["nutrientName"], current_nutrient_dict["value"], current_nutrient_dict["unitName"])
+    print("-" * 40)
+    print("Total products processed:", len(usda_products_list))
