@@ -1,8 +1,7 @@
-import urllib.request
 import json
-api_url = "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&query=tofu&dataType=Branded&pageSize=2"
-response = urllib.request.urlopen(api_url, timeout=30)
+response = open("USDA-tofu-readable.json")
 raw_data = response.read()
+response.close()
 parsed_data = json.loads(raw_data)
 usda_products_list = parsed_data["foods"]
 
@@ -19,4 +18,6 @@ for current_product_dict in usda_products_list:
     for current_nutrient_dict in current_product_dict["foodNutrients"]:
         print(current_nutrient_dict["nutrientName"], current_nutrient_dict["value"], current_nutrient_dict["unitName"])
     print("-" * 40)
-    print("Total products processed:", len(usda_products_list))
+print("Total products processed:", len(usda_products_list))
+print("Total search results:", parsed_data["totalHits"])
+
