@@ -5,6 +5,9 @@ response.close()
 parsed_data = json.loads(raw_data)
 usda_products_list = parsed_data["foods"]
 
+print("Data source: USDA FoodData Central")
+print("Snapshot file: USDA-tofu-readable.json")
+
 for current_product_dict in usda_products_list:
     print("FDC ID:", current_product_dict["fdcId"])
     print("Product:", current_product_dict["description"])
@@ -18,6 +21,7 @@ for current_product_dict in usda_products_list:
     for current_nutrient_dict in current_product_dict["foodNutrients"]:
         print(current_nutrient_dict["nutrientName"], current_nutrient_dict["value"], current_nutrient_dict["unitName"])
     print("-" * 40)
+
 print("Total products processed:", len(usda_products_list))
 print("Total search results:", parsed_data["totalHits"])
 
